@@ -1,97 +1,109 @@
-#Productivity all backend (Flask API)
+# Productivity API
 
-#Project description
+## Project Overview
+- This is a Flask REST API for a productivity application
+- It allows users to sign up, log in, and manage personal notes
+- Each user can only access their own notes
+- The application uses JWT authentication for security
 
-This is a Flask-based RESTful API for a productivity application where users can create and manage personal notes. The application includes full authentication using JWT and ensures that each user can only access their own data.
+## Features
+- User signup  
+- User login  
+- Get current user  
+- Create notes  
+- View notes with pagination  
+- Update notes  
+- Delete notes  
+- Protected routes (users can only access their own data)  
 
-#Features
+## Tech Stack
+- Python  
+- Flask  
+- Flask SQLAlchemy  
+- Flask Migrate  
+- Flask Bcrypt  
+- Flask JWT Extended  
+- SQLite  
 
--User Signup
--User Login (JWT Authentication)
--Check Logged-in User (/me)
--Create Notes
--View Notes (with pagination)
--Update Notes
--Delete Notes
--Protected Routes (users can only access their own data)
+## Project Structure
+- app.py contains the Flask application and routes  
+- models.py contains database models  
+- seed.py contains sample data for testing  
+- config.py contains configuration settings  
+- app.db is the SQLite database file  
 
+## Database Models
 
-#Technologies
+### User
+- id  
+- username  
+- password_hash  
 
--Python
--Flask
--Flask-SQLAlchemy
--Flask-Migrate
--Flask-Bcrypt
--Flask-JWT-Extended
--SQLite
+### Note
+- id  
+- title  
+- content  
+- user_id  
 
+## Setup Instructions
+- Clone the repository  
+- Create a virtual environment  
+- Activate the virtual environment  
+- Install dependencies:
+  - pip install -r requirements.txt  
 
-#Installation
-1.Clone the repository
-2.I created a virtual environment(venv)
-3.Activate the virtual environment
-4.Install dependencies
+## Database Setup
+- Set Flask app:
+  - export FLASK_APP=app.py  
 
+- Initialize migrations:
+  - flask db init  
+  - flask db migrate -m "initial"  
+  - flask db upgrade  
 
-#Database Setup
+- Seed the database:
+  - python seed.py  
 
-1.Initialize migartions
-2.Seed the database
+## Running the Application
+- Start the server:
+  - python app.py  
 
-#Run the Application
-Server will run on:
-http://127.0.0.1:5000
+- The server will run on:
+  - http://127.0.0.1:5000  
 
-#Authentication
-This API uses JWT authentication.
-After login, include this header in requests:
-Authorization: Bearer <your_token>
+## API Endpoints
 
+### Auth Routes
+- POST /signup  
+- POST /login  
+- GET /me  
 
-#API endpoints
-1.Auth Routes
--Signup
-~POST /signup
+### Notes Routes
+- GET /notes  
+- POST /notes  
+- PATCH /notes/<id>  
+- DELETE /notes/<id>  
 
--Login
-~POST /login
+## Pagination
+- Default is 5 notes per page  
+- Example:
+  - GET /notes?page=2  
 
--Get Current User
-~GET /me
+## Access Control
+- All note routes are protected  
+- Users can only:
+  - View their own notes  
+  - Update their own notes  
+  - Delete their own notes  
 
-#Notes Routes
--Get Notes (Paginated)
-~GET /notes?page=1
+## Seeding Data
+- Run:
+  - python seed.py  
 
--Create Note
-~POST /notes
+## Notes
+- Ensure virtual environment is activated before running commands  
+- Database is stored locally using SQLite  
+- Use Postman or Thunder Client to test endpoints  
 
--Update Note
-~PATCH /notes/<id>
-
--Delete Note
-~DELETE /notes/<id>
-
-
-#Pagination
-
--Default: 5 notes per page
-~Example:
-
-GET /notes?page=2
-
-
-
-#Access Control
-
-~All note routes are protected
-~Users can only:
- View their own notes
- Update their own notes
- Delete their own notes
-
-
-#Author
-
-Priscillah Kamau
+## Author
+- Priscillah Kamau  
